@@ -1,0 +1,40 @@
+<mat-toolbar color="primary">
+  <span class="logo" (click)="navigateTo('/dashboard')">E-Commerce Admin</span>
+  
+  <span class="spacer"></span>
+  
+  <div *ngIf="currentUser" class="nav-links">
+    <button mat-button (click)="navigateTo('/dashboard')">
+      <mat-icon>dashboard</mat-icon>
+      Dashboard
+    </button>
+    
+    <button mat-button (click)="navigateTo('/categories')">
+      <mat-icon>category</mat-icon>
+      Categories
+    </button>
+    
+    <button mat-button (click)="navigateTo('/products')">
+      <mat-icon>inventory</mat-icon>
+      Products
+    </button>
+    
+    <button mat-button (click)="navigateTo('/upload')">
+      <mat-icon>upload</mat-icon>
+      Bulk Upload
+    </button>
+    
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{currentUser.email}}
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>

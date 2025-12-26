@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>{{isEdit ? 'Edit Category' : 'Add New Category'}}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category Name</mat-label>
+      <input matInput formControlName="name" placeholder="Enter category name">
+      <mat-error *ngIf="categoryForm.get('name')?.hasError('required')">
+        Category name is required
+      </mat-error>
+      <mat-error *ngIf="categoryForm.get('name')?.hasError('maxlength')">
+        Category name cannot exceed 255 characters
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="loading">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!categoryForm.valid || loading">
+    <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+    <span *ngIf="!loading">{{isEdit ? 'Update' : 'Create'}}</span>
+  </button>
+</mat-dialog-actions>

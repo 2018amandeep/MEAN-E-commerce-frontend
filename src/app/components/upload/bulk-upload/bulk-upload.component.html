@@ -1,0 +1,136 @@
+<app-navbar></app-navbar>
+
+<div class="bulk-upload-container">
+  <div class="header">
+    <h1>Bulk Product Upload</h1>
+    <p>Upload multiple products using CSV or Excel files (max 50MB)</p>
+  </div>
+
+  <div class="upload-section">
+    <mat-card class="upload-card">
+      <mat-card-header>
+        <mat-card-title>Upload File</mat-card-title>
+        <mat-card-subtitle>Drag and drop or click to select a file</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <!-- File Drop Zone -->
+        <div 
+          class="drop-zone"
+          [class.drag-over]="dragOver"
+          (drop)="onFileDrop($event)"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (click)="fileInput.click()">
+          
+          <input 
+            #fileInput 
+            type="file" 
+            accept=".csv,.xlsx" 
+            (change)="onFileSelected($event)"
+            style="display: none;">
+          
+          <div class="drop-zone-content">
+            <mat-icon class="upload-icon">cloud_upload</mat-icon>
+            <p *ngIf="!selectedFile">Drop your file here or click to browse</p>
+            <p *ngIf="selectedFile" class="selected-file">
+              <mat-icon>description</mat-icon>
+              {{selectedFile.name}} ({{(selectedFile.size / 1024 / 1024).toFixed(2)}} MB)
+            </p>
+          </div>
+        </div>
+
+        <!-- File Actions -->
+        <div class="file-actions" *ngIf="selectedFile">
+          <button mat-raised-button color="primary" (click)="uploadFile()" [disabled]="uploading">
+            <mat-spinner diameter="20" *ngIf="uploading"></mat-spinner>
+            <mat-icon *ngIf="!uploading">upload</mat-icon>
+            <span *ngIf="!uploading">Upload File</span>
+            <span *ngIf="uploading">Uploading...</span>
+          </button>
+          
+          <button mat-button (click)="clearFile()" [disabled]="uploading">
+            <mat-icon>clear</mat-icon>
+            Clear
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Upload Instructions -->
+    <mat-card class="instructions-card">
+      <mat-card-header>
+        <mat-card-title>Instructions</mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="instructions">
+          <h3>File Format Requirements:</h3>
+          <ul>
+            <li>Supported formats: CSV (.csv) and Excel (.xlsx)</li>
+            <li>Maximum file size: 50MB</li>
+            <li>Required columns: name, price, categoryName</li>
+            <li>Optional columns: image</li>
+          </ul>
+          
+          <h3>Column Details:</h3>
+          <ul>
+            <li><strong>name:</strong> Product name (required)</li>
+            <li><strong>price:</strong> Product price in decimal format (required)</li>
+            <li><strong>categoryName:</strong> Existing category name (required)</li>
+            <li><strong>image:</strong> Image URL (optional)</li>
+          </ul>
+          
+          <div class="sample-download">
+            <button mat-stroked-button (click)="downloadSampleFile()">
+              <mat-icon>download</mat-icon>
+              Download Sample CSV
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Upload Results -->
+  <mat-card class="results-card" *ngIf="uploadResult">
+    <mat-card-header>
+      <mat-card-title>Upload Results</mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="results-summary">
+        <div class="result-stat success">
+          <mat-icon>check_circle</mat-icon>
+          <div>
+            <h3>{{uploadResult.processed}}</h3>
+            <p>Products Processed</p>
+          </div>
+        </div>
+        
+        <div class="result-stat error" *ngIf="uploadResult.failed > 0">
+          <mat-icon>error</mat-icon>
+          <div>
+            <h3>{{uploadResult.failed}}</h3>
+            <p>Failed Records</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="result-message">
+        <p>{{uploadResult.message}}</p>
+      </div>
+      
+      <!-- Error Details -->
+      <div class="error-details" *ngIf="uploadResult.errors && uploadResult.errors.length > 0">
+        <h3>Error Details:</h3>
+        <mat-list>
+          <mat-list-item *ngFor="let error of uploadResult.errors">
+            <mat-icon matListIcon color="warn">warning</mat-icon>
+            <div matLine>{{error}}</div>
+          </mat-list-item>
+        </mat-list>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

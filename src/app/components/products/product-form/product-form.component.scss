@@ -1,0 +1,24 @@
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+mat-dialog-content {
+  min-width: 500px;
+  padding: 20px;
+}
+
+mat-dialog-actions {
+  padding: 16px 20px;
+}
+
+mat-spinner {
+  margin-right: 8px;
+}
+
+@media (max-width: 600px) {
+  mat-dialog-content {
+    min-width: auto;
+    width: 90vw;
+  }
+}

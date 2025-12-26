@@ -1,0 +1,68 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+  <div class="welcome-section">
+    <h1>Welcome back, {{currentUser?.email}}!</h1>
+    <p>Manage your e-commerce system from this dashboard</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="!loading">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon products">inventory</mat-icon>
+          <div class="stat-info">
+            <h2>{{totalProducts}}</h2>
+            <p>Total Products</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon categories">category</mat-icon>
+          <div class="stat-info">
+            <h2>{{totalCategories}}</h2>
+            <p>Total Categories</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="loading-section" *ngIf="loading">
+    <mat-spinner></mat-spinner>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <div class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <mat-card class="action-card" routerLink="/products">
+        <mat-card-content>
+          <mat-icon>inventory</mat-icon>
+          <h3>Manage Products</h3>
+          <p>View, add, edit, and delete products</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="action-card" routerLink="/categories">
+        <mat-card-content>
+          <mat-icon>category</mat-icon>
+          <h3>Manage Categories</h3>
+          <p>Organize your products into categories</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="action-card" routerLink="/upload">
+        <mat-card-content>
+          <mat-icon>upload</mat-icon>
+          <h3>Bulk Upload</h3>
+          <p>Upload multiple products via CSV/Excel</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
